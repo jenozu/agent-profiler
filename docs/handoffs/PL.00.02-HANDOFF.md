@@ -20,6 +20,11 @@ Follow [the Windows instructions](../discovery/WINDOWS-INSTRUCTIONS.md): backup,
 the reports. Alternative: open the chat in the Claude desktop app on the PC and add the repository folder; the
 scripts and the Claude folders would still need your say on what may be read or run.
 
+## Approvals received 2026-12-30
+ADR-010 detail on demand (design only; implementation is not authorized) and controlled testing of both the CLI and
+Desktop Code. These settle decisions 2 and 3 below. The instructions now include a Desktop Code run, which compares
+the transcript with the plan only (no telemetry).
+
 ## Questions blocked on results
 U-1 output token accuracy; U-2 record shapes; U-3 compaction and retries; U-4 tool duration fields; U-5 fork copies;
 U-6 install type and roots; U-7 Desktop index links; U-8 Cowork usage data; U-10 plan limit data.

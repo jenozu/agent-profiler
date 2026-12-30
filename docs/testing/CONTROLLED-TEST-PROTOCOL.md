@@ -37,10 +37,17 @@ and with the plan second.
 
 Result `usage` is expected to exclude the subagent while `modelUsage` includes it (documented).
 
+## Desktop Code variant (approved 2026-12-30)
+
+The same prompt, sent by hand in a local Desktop Code session on a synthetic folder; see the
+[instructions](../discovery/WINDOWS-INSTRUCTIONS.md). It is analysed with the discovery script on that folder's
+transcripts. User settings, instructions and connectors are loaded as usual, so token totals are not comparable
+with the CLI run. There is no telemetry, so it checks completeness and record shape, not token accuracy.
+
 ## Limitations
 
-- Covers the CLI in non-interactive mode only. It says nothing about the Desktop Code tab, Cowork or interactive
-  use. A Desktop run would be a second session and needs separate approval.
+- The script covers the CLI in non-interactive mode only; Desktop Code uses the variant above. Neither covers
+  Cowork or interactive CLI use.
 - Too short to trigger compaction or retries; those remain unvalidated.
 - Writes a transcript under `.claude\projects`; Claude Code may also record the test folder in its own state.
   Delete the run folder afterwards if you wish.

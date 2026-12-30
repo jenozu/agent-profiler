@@ -1,6 +1,6 @@
 # Controlled test results
 
-**Not executed** (as of 2026-12-29).
+**Not executed**, CLI or Desktop Code (as of 2026-12-30).
 
 The approval applies once local execution access exists. The session that prepared PL.00.02 could not reach the
 owner's PC, and did not run a substitute session in its cloud sandbox: that would not answer the Windows question

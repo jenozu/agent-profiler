@@ -6,7 +6,8 @@ from proposals and open assumptions.
 ## Confirmed by owner decision (2026-12-29)
 
 Python, SQLite, FastAPI and React/TypeScript; metadata-only storage by default; Rust deferred until measured need;
-non-destructive transcript preservation; investigation of optional local detailed analysis.
+non-destructive transcript preservation; on-demand, local-only transcript detail view (ADR-010, approved
+2026-12-30); controlled testing of both Claude Code CLI and Claude Desktop Code.
 
 ## By area
 
@@ -23,7 +24,7 @@ non-destructive transcript preservation; investigation of optional local detaile
 | Dashboard | Data coverage panel: earliest record, retention risk, partial share | n/a |
 | Master Harness | None. An assignment ID in text never links a task by itself | L1 reading, hook environment |
 
-## ADR-010 (proposed): detail on demand
+## ADR-010 (design approved 2026-12-30, not implemented): detail on demand
 
 Purpose: inspect what an operation actually did without storing content.
 
