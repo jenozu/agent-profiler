@@ -1,0 +1,38 @@
+# Raw session data, databases and logs must never be committed.
+*.jsonl
+*.db
+*.db-*
+*.sqlite
+*.sqlite3
+*.sqlite-*
+*.log
+/data/
+/exports/
+/imports/
+/private/
+/.agent-profiler/
+/.claude/
+/.codex/
+.harness/
+
+# Credentials and private configuration
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+.credentials.json
+.claude.json
+auth.json
+settings.local.json
+
+# Synthetic fixtures are the only transcripts allowed in git
+!fixtures/synthetic/**/*.jsonl
+
+# Build output
+__pycache__/
+*.py[cod]
+.venv/
+node_modules/
+dist/
+build/
