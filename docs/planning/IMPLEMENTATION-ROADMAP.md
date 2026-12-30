@@ -23,13 +23,9 @@ Each assignment is bounded, ends in a pull request, and **starts only after owne
 Claude Desktop-specific ingestion (session index, Cowork) joins IM.02 only if PL.00.02 shows a usable format;
 otherwise it becomes its own assignment.
 
-## Recommended next assignment: PL.00.02
+## PL.00.02 (in progress: waiting for owner results)
 
 Run from a session that can reach the Windows PC.
 
-1. Run the probe in `docs/research/LOCAL-ENVIRONMENT-FINDINGS.md` (review it first).
-2. Inspect field names of a few transcripts and Desktop index files; no content leaves the PC.
-3. With explicit owner consent, run one short throwaway session with `--output-format stream-json` and compare its
-   totals with its transcript.
-4. Replace assumed fixture shapes with verified synthetic ones; update labels from R or A to O.
-5. Stop for review.
+Scripts and documents are published; see the [PL.00.02 handoff](../handoffs/PL.00.02-HANDOFF.md). Remaining: run
+them on the PC, analyse the reports, correct labels and fixtures, then stop for review. IM.01 has not been approved.

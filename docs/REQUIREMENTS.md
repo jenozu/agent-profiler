@@ -84,6 +84,22 @@ IM.01 to IM.06); "Later" follows it.
 | INT-02 | Usable without Master Harness | Must | ARCHITECTURE §1 | all | AC-G.5 |
 | UI-01 | Dashboard with the fourteen views listed in the assignment | Must (core), Later (rest) | DASHBOARD-SPECIFICATION | IM.06, IM.08, IM.09 | AC-06.1 |
 
+## PL.00.02
+
+| ID | Requirement | Artifact | State |
+|---|---|---|---|
+| DIS-01 | Read-only PowerShell discovery | `scripts/Discover-ClaudeData.ps1` | Written, not run |
+| DIS-02 | Run instructions and safe return of results | discovery/WINDOWS-INSTRUCTIONS.md | Done |
+| DIS-03 | Sanitized output specification | discovery/OUTPUT-SPECIFICATION.md | Proposed |
+| DIS-04 | Local findings | research/LOCAL-ENVIRONMENT-FINDINGS.md | **Blocked** |
+| DIS-05 | Historical record capability matrix | research/HISTORICAL-RECORD-CAPABILITY-MATRIX.md | Partly, unverified |
+| VAL-01 | Token accounting validation | research/TOKEN-ACCOUNTING-VALIDATION.md | **Blocked** |
+| VAL-02 | Controlled test protocol | testing/CONTROLLED-TEST-PROTOCOL.md, `scripts/Invoke-ControlledTest.ps1` | Written, not run |
+| VAL-03 | Controlled test results | testing/CONTROLLED-TEST-RESULTS.md | **Not executed** |
+| PRE-01 | Non-destructive preservation | operations/TRANSCRIPT-PRESERVATION.md, `scripts/Backup-ClaudeTranscripts.ps1` | Written, not run |
+| REC-03 | Architecture reconciliation | architecture/PL.00.02-RECONCILIATION.md | Without local data |
+| PRI-01 | Investigate optional local detailed analysis | reconciliation ADR-010 | Proposed |
+
 ## Research topics
 
 | Topic | Where answered |

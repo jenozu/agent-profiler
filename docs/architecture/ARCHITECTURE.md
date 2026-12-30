@@ -1,6 +1,7 @@
 # Architecture
 
-Status: **proposed**, awaiting owner approval.
+Status: the technology stack and metadata-only default were **approved** on 2026-12-29 (PL.00.02). Other points
+remain proposed. See [the reconciliation](PL.00.02-RECONCILIATION.md).
 
 ## 1. Shape
 

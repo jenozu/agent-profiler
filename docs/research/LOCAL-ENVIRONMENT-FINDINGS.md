@@ -36,71 +36,8 @@ No token, cost or per-tool duration data was available to the agent, so **none i
 Treat this as an anecdote, not a benchmark data point. If the owner can export this session's usage from the
 product, it can be attached later.
 
-## 4. Windows probe (for the next assignment)
+## 4. Windows discovery (PL.00.02)
 
-Read-only. It prints counts, sizes, dates, record type names and field names. It does not print message text, file
-paths, user names or IDs, and writes nothing. **It has not been run or syntax-checked on any PowerShell**; read it
-before running, and check the output before sharing it.
-
-```powershell
-$cc = if ($env:CLAUDE_CONFIG_DIR) { $env:CLAUDE_CONFIG_DIR } else { Join-Path $env:USERPROFILE '.claude' }
-$roots = [ordered]@{
-  'code-transcripts'   = Join-Path $cc 'projects'
-  'desktop-code-index' = Join-Path $env:APPDATA 'Claude\claude-code-sessions'
-  'desktop-cowork'     = Join-Path $env:APPDATA 'Claude\local-agent-mode-sessions'
-}
-$n = 0
-Get-ChildItem (Join-Path $env:LOCALAPPDATA 'Packages') -Directory -Filter '*Claude*' -ErrorAction SilentlyContinue |
-  ForEach-Object {
-    $n++
-    $base = Join-Path $_.FullName 'LocalCache\Roaming\Claude'
-    $roots["msix$n-code-index"] = Join-Path $base 'claude-code-sessions'
-    $roots["msix$n-cowork"]     = Join-Path $base 'local-agent-mode-sessions'
-  }
-
-foreach ($label in $roots.Keys) {
-  $root = $roots[$label]
-  if (-not (Test-Path -LiteralPath $root)) { "$label : absent"; continue }
-  $files = @(Get-ChildItem -LiteralPath $root -Recurse -File -Force -ErrorAction SilentlyContinue)
-  "$label : $($files.Count) files, $([math]::Round(($files | Measure-Object Length -Sum).Sum / 1MB, 1)) MB"
-  $files | Group-Object Extension | ForEach-Object { "   ext '$($_.Name)': $($_.Count)" }
-  if ($files.Count) {
-    $s = $files | Sort-Object LastWriteTime
-    "   oldest $($s[0].LastWriteTime.ToString('yyyy-MM-dd'))  newest $($s[-1].LastWriteTime.ToString('yyyy-MM-dd'))"
-  }
-  "   files under a 'subagents' folder: $(@($files | Where-Object { $_.Directory.Name -eq 'subagents' }).Count)"
-}
-
-# Schema sample: the five largest of the 30 newest transcripts, first 2000 lines each.
-$sample = Get-ChildItem -LiteralPath $roots['code-transcripts'] -Recurse -File -Filter *.jsonl -ErrorAction SilentlyContinue |
-  Sort-Object LastWriteTime -Descending | Select-Object -First 30 |
-  Sort-Object Length -Descending | Select-Object -First 5
-$keys = @{}; $types = @{}; $versions = @{}; $usageKeys = @{}; $msgs = @{}; $bad = 0
-foreach ($f in $sample) {
-  foreach ($line in (Get-Content -LiteralPath $f.FullName -TotalCount 2000 -Encoding UTF8)) {
-    try { $r = $line | ConvertFrom-Json -ErrorAction Stop } catch { $bad++; continue }
-    $r.PSObject.Properties.Name | ForEach-Object { $keys[$_] = 1 }
-    if ($r.type) { $types[$r.type] = 1 + $types[$r.type] }
-    if ($r.version) { $versions[[string]$r.version] = 1 }
-    $u = $r.message.usage
-    if ($u -and $r.message.id) {
-      $u.PSObject.Properties.Name | ForEach-Object { $usageKeys[$_] = 1 }
-      if (-not $msgs[$r.message.id]) { $msgs[$r.message.id] = @{ lines = 0; out = @{}; stop = $false } }
-      $m = $msgs[$r.message.id]; $m.lines++; $m.out[[string]$u.output_tokens] = 1
-      if ($r.message.stop_reason) { $m.stop = $true }
-    }
-  }
-}
-"sampled files: $(@($sample).Count); unparseable lines: $bad"
-"top-level keys: $(($keys.Keys | Sort-Object) -join ', ')"
-"usage keys: $(($usageKeys.Keys | Sort-Object) -join ', ')"
-"versions: $(($versions.Keys | Sort-Object) -join ', ')"
-$types.GetEnumerator() | Sort-Object Name | ForEach-Object { "type $($_.Name): $($_.Value)" }
-"API responses: $($msgs.Count)"
-"  on more than one line: $(@($msgs.Values | Where-Object { $_.lines -gt 1 }).Count)"
-"  output_tokens differs between lines: $(@($msgs.Values | Where-Object { $_.out.Count -gt 1 }).Count)"
-"  no line with stop_reason: $(@($msgs.Values | Where-Object { -not $_.stop }).Count)"
-```
-
-The last three numbers answer open question U-1, which decides how much the profiler can trust historical output
-token counts.
+The inline probe from PL.00.01 is replaced by `scripts/Discover-ClaudeData.ps1`; see
+[the instructions](../discovery/WINDOWS-INSTRUCTIONS.md). **Still not run.** PL.00.02 was also prepared without
+access to the PC, so there are no Windows observations.

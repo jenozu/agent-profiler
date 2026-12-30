@@ -4,7 +4,8 @@ Read `STATUS.md` first, then only the documents your assignment names.
 
 ## Scope
 - Work on one approved roadmap assignment at a time. **Do not start the next one without owner approval.**
-- No application code exists until IM.01 is approved.
+- No application code exists until IM.01 is approved. `scripts/` holds owner-run discovery, validation and backup
+  utilities only.
 - Never merge into `main`; open a pull request for the owner.
 
 ## Data safety

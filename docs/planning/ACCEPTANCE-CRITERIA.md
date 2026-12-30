@@ -10,6 +10,17 @@
 | AC-P.4 | No application code; no raw or private data | Met |
 | AC-P.5 | Branch pushed, pull request open, not merged | See handoff |
 
+## PL.00.02
+
+| ID | Criterion | State |
+|---|---|---|
+| AC-D.1 | Discovery script and instructions published | Met |
+| AC-D.2 | Script dry run matches the expected values on Windows | **Open** (owner) |
+| AC-D.3 | Discovery report from the owner's PC analysed | **Open** |
+| AC-D.4 | Controlled test run and compared | **Open** |
+| AC-D.5 | Transcripts archived and verified | **Open** (owner) |
+| AC-D.6 | No claim of completion without results; no production code; no raw data | Met |
+
 ## Every implementation assignment
 
 | ID | Criterion |
