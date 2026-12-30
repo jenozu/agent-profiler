@@ -19,3 +19,9 @@ L = likelihood, I = impact (H, M, L). Judgements, not measurements.
 | R-13 | Scope too large for one developer | M | M | MVP boundary, bounded assignments |
 | R-14 | Research from partial page reads is wrong in detail | M | M | Re-verify when building each adapter |
 | R-15 | Collecting data conflicts with employer or client rules on their code | L | H | Local only, per-project exclusion, owner's responsibility to check |
+| R-16 | PL.00.02 scripts have never run and may fail or misreport | H | M | Synthetic dry run with expected values, `-WhatIf`, `-AnalyzeOnly`, read reports before trusting |
+| R-17 | History keeps expiring until the backup is run (adds to R-03) | H | M | Backup is the first owner action |
+| R-18 | The archive concentrates sensitive data in one place | M | H | Local only, refuses synced and git folders, disk encryption |
+| R-19 | A test run triggers startup cleanup of old transcripts | L | H | Archive required first; long retention for that run |
+| R-20 | A sanitized report still carries something sensitive | L | M | Allow-list output, owner reads it before sending |
+| R-21 | One short CLI session is taken as validating all versions and surfaces | M | H | Decision rule limits what it proves |

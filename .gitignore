@@ -36,3 +36,9 @@ __pycache__/
 node_modules/
 dist/
 build/
+
+# Local script outputs
+*discovery-report*.json
+*controlled-test-report*.json
+project-map*.csv
+transcript-archive/
