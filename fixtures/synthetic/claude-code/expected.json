@@ -1,0 +1,14 @@
+{
+  "note": "Synthetic. Shapes are assumptions from third-party reports, not verified real records.",
+  "unique_responses": 6,
+  "partial_responses": ["msg_C"],
+  "totals": {"input_tokens": 31, "output_tokens": 198, "cache_read_input_tokens": 4250, "cache_creation_input_tokens": 1480},
+  "naive_line_sum_output_tokens": 320,
+  "sessions": 2,
+  "subagent_transcripts": 1,
+  "malformed_lines": 1,
+  "incomplete_trailing_lines": 1,
+  "unknown_record_types": 1,
+  "unchanged_repeat_reads": 1,
+  "strings_that_must_never_be_stored": ["NOT-A-REAL-SECRET-000"]
+}
